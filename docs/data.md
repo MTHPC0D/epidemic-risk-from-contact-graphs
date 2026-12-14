@@ -17,9 +17,28 @@ The last value reports GPU availability. `--cpu` selects CPU training in the cau
 
 ## 2. Point the loader at the archives
 
-The source archive contains code and synthetic tests. Li et al. describe the [study data](https://doi.org/10.5281/zenodo.15690187) and its [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/) in their [data availability statement](https://www.nature.com/articles/s41598-026-51160-3#data-availability). These terms apply to the dataset. Record the data version you use and cite its authors.
+The workflow uses **H3 resolution 10 (H3-10)** from the Peruvian *Perú en tus manos* study. This repository includes code and synthetic tests. Obtain the study archives separately from [Zenodo, version V1](https://doi.org/10.5281/zenodo.15690187).
 
-Obtain the H3 resolution 10 archives separately. Check the filenames against the patterns below. Keep them compressed. Each ZIP must contain one CSV, with matching user identifiers across files.
+**Dataset citation** — Chuan Li, Vincent Gauthier, Miguel Núñez del Prado Cortez, Hugo Alatrista-Salas and Hassine Moungla (2025). [*Assessing the Usefulness of Digital Contact Tracing Using Real-World Contact Data*](https://doi.org/10.5281/zenodo.15690187). Zenodo. The [research article](https://www.nature.com/articles/s41598-026-51160-3) describes how the authors inferred contacts from GPS co-location.
+
+**Data license** — The [Zenodo record](https://zenodo.org/records/15690187) lists [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for the dataset. Cite the authors and DOI, link to the license and indicate any changes when sharing the data. Share adaptations under the same or a compatible license. The dataset license is separate from the licensing of this code.
+
+### Files to download
+
+Use the **Files** section of the Zenodo record. Keep these six ZIP files compressed in the same directory. Check each file against the MD5 checksum published by Zenodo. The [loader](../src/epidemic_contact/config.py) discovers matching parts by filename, so a missing part can leave you with an incomplete contact graph.
+
+| Archive | MD5 checksum for V1 |
+|---|---|
+| `part-00000_contact_h3_10.zip` | `aec15467337535f53f6a6c938da5fa6f` |
+| `part-00001_contact_h3_10.zip` | `5d507b0b554d6f21d7d19d4cd9dd6f4a` |
+| `part-00002_contact_h3_10.zip` | `dd461cdfa51643d94c053f8f2039335d` |
+| `part-00003_contact_h3_10.zip` | `f4b1603b976f2436cd58e9934a06bbc9` |
+| `part-00004_contact_h3_10.zip` | `a65f7cebf4179ebe3c46bf511928ae53` |
+| `covid_infected_date_anonymized_h3_10.zip` | `5dfdfe06f2cf50a18ba43b92b20a0588` |
+
+### Input format and paths
+
+Each ZIP must contain one CSV, with matching user identifiers across files.
 
 | File in the data directory | Required columns | Meaning |
 |---|---|---|
@@ -31,8 +50,8 @@ Obtain the H3 resolution 10 archives separately. Check the filenames against the
 ```bash
 export SAMOVAR_DATA_DIR="$HOME/datasets/peru"
 export SAMOVAR_OUTPUT_DIR="$PWD/output"
-# Optional label for the run manifest. Replace with your dataset version.
-export SAMOVAR_DATA_VERSION="study-v1"
+# Optional manifest label. Use this value only for the verified V1 files above.
+export SAMOVAR_DATA_VERSION="10.5281/zenodo.15690187 H3-10"
 uv run python -m epidemic_contact.causal.prepare_data
 ```
 
