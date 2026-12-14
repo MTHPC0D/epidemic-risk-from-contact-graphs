@@ -1487,7 +1487,7 @@ wheels = [
 ]
 
 [[package]]
-name = "dynamicgraph-epidemic-contact"
+name = "epidemic-risk-from-contact-graphs"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

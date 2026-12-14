@@ -1,7 +1,7 @@
 [project]
-name = "dynamicgraph-epidemic-contact"
+name = "epidemic-risk-from-contact-graphs"
 version = "0.1.0"
-description = "Temporal contact graphs and future COVID-19 diagnosis prediction in Peru"
+description = "Predicting future COVID-19 reports from temporal contact networks using graph neural networks, exposure baselines and time-decayed line graphs."
 readme = "README.md"
 requires-python = ">=3.10,<3.11"
 dependencies = [

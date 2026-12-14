@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use this software, cite the authors and include the release or archive checksum used for your experiments."
-title: "Predicting future diagnoses from temporal contact graphs"
+title: "Epidemic Risk Prediction from Temporal Contact Graphs"
 authors:
   - family-names: Gilles
     given-names: Mathieu
@@ -9,4 +9,4 @@ authors:
   - family-names: Moussawel
     given-names: Zaher
     affiliation: "SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris"
-repository-code: "https://github.com/MTHPC0D/temporal-contact-graphs"
+repository-code: "https://github.com/MTHPC0D/epidemic-risk-from-contact-graphs"

@@ -1,8 +1,10 @@
-# Predicting future diagnoses from temporal contact graphs
+# Epidemic Risk Prediction from Temporal Contact Graphs
 
 [Mathieu Gilles](https://github.com/MTHPC0D) and [Zaher Moussawel](https://github.com/zaherM77) · SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris
 
-Can the timing of contacts help identify which users will have a recorded COVID-19 diagnosis in the next seven days? This repository compares simple exposure scores, conventional classifiers and graph neural networks on contact events inferred from GPS co-location in the *Perú en tus manos* study.
+Predicting future COVID-19 reports from temporal contact networks using graph neural networks, exposure baselines and time-decayed line graphs.
+
+Can the timing of contacts help identify which users will report COVID-19 in the next seven days? We study contacts inferred from GPS co-location in the *Perú en tus manos* dataset and compare the models with conventional classifiers.
 
 The central experiment asks what a **time-decayed line graph (TDLG)** adds to features such as contact count and duration. In the user graph, a person is a node and a contact is an edge. In the line graph, each contact becomes a node. Two events can be connected when they share a person and occur close together. The model pools those event representations back into one vector per person.
 
@@ -18,11 +20,11 @@ Start with [the temporal evaluation](docs/experiments.md) for new experiments. T
 
 ## Preview the experiments
 
-Python 3.10 is enough for the preview. Clone the repository or download the [source ZIP](https://github.com/MTHPC0D/temporal-contact-graphs/archive/refs/heads/main.zip). If you downloaded the ZIP, extract it, open a terminal in the folder containing `pyproject.toml` and run the last command below. The study archives are distributed [separately](docs/data.md).
+Python 3.10 is enough for the preview. Clone the repository or download the [source ZIP](https://github.com/MTHPC0D/epidemic-risk-from-contact-graphs/archive/refs/heads/main.zip). If you downloaded the ZIP, extract it, open a terminal in the folder containing `pyproject.toml` and run the last command below. The study archives are distributed [separately](docs/data.md).
 
 ```bash
-git clone https://github.com/MTHPC0D/temporal-contact-graphs.git
-cd temporal-contact-graphs
+git clone https://github.com/MTHPC0D/epidemic-risk-from-contact-graphs.git
+cd epidemic-risk-from-contact-graphs
 python src/causal/run_all.py --groups P1 --plan
 ```
 
