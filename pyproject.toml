@@ -1,0 +1,108 @@
+[project]
+name = "dynamicgraph-epidemic-contact"
+version = "0.1.0"
+description = "Temporal contact graphs and future COVID-19 diagnosis prediction in Peru"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # Neo4j
+    "neo4j>=5.26.0",
+
+    # Data manipulation
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "polars>=0.20.0",
+    "pyarrow>=15.0.0",
+
+    # Machine Learning
+    "scikit-learn>=1.3.0",
+    "lightgbm>=4.0.0",
+
+    # Visualization
+    "pyvis>=0.3.2",
+    "matplotlib>=3.7.0",
+
+    # Progress bars
+    "tqdm>=4.66.0",
+
+    # Deep learning (CUDA 12.1)
+    "torch>=2.0.0",
+    "torchvision",
+    "torchaudio",
+
+    "torch-geometric>=2.4.0",
+    "pyg-lib",
+    "torch-scatter",
+    "torch-sparse",
+    "torch-cluster",
+
+    "torch-spline-conv",
+
+    # Graph analytics
+    "networkit>=10.1",
+
+    # Config management
+    "pyyaml>=6.0",
+
+    # Hyperparameter optimization
+    "optuna>=3.0.0",
+]
+
+[project.scripts]
+epidemic-contact = "epidemic_contact.causal.run_all:main"
+
+[project.optional-dependencies]
+dev = [
+    "ipython>=8.12.0",
+    "jupyter>=1.0.0",
+]
+
+[dependency-groups]
+# Exercise the CPU pipeline without the Linux-only graph training wheels.
+test = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pyyaml",
+    "scikit-learn",
+    "scipy",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/epidemic_contact"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.uv]
+
+python-preference = "system"
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[[tool.uv.index]]
+name = "pyg-links"
+url = "https://data.pyg.org/whl/torch-2.5.0+cu121.html"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+torchaudio = { index = "pytorch-cu121" }
+
+# Direct links to PyG binaries (Python 3.10 + Torch 2.5 + CUDA 12.1)
+
+pyg-lib = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu121/pyg_lib-0.4.0%2Bpt25cu121-cp310-cp310-linux_x86_64.whl" }
+torch-scatter = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu121/torch_scatter-2.1.2%2Bpt25cu121-cp310-cp310-linux_x86_64.whl" }
+torch-sparse = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu121/torch_sparse-0.6.18%2Bpt25cu121-cp310-cp310-linux_x86_64.whl" }
+torch-cluster = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu121/torch_cluster-1.6.3%2Bpt25cu121-cp310-cp310-linux_x86_64.whl" }
+torch-spline-conv = { url = "https://data.pyg.org/whl/torch-2.5.0%2Bcu121/torch_spline_conv-1.2.2%2Bpt25cu121-cp310-cp310-linux_x86_64.whl" }

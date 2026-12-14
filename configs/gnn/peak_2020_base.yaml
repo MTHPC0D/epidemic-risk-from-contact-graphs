@@ -1,0 +1,26 @@
+# Static GNN with handcrafted features, April–June 2020
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.build_graph --config configs/gnn/peak_2020_base.yaml
+#   uv run python -m epidemic_contact.legacy.gnn.train       --config configs/gnn/peak_2020_base.yaml
+
+experiment: peak_2020_base
+
+data:
+  date_start: "2020-04-01"
+  date_end:   "2020-06-30"
+
+build:
+  sigmoid_threshold:  900         # 15 min
+  sigmoid_scale:      300         # 5 min
+  bc_samples:         500         # Riondato–Kornaropoulos samples
+
+train:
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn         # gcn | sage
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             50
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4           # expanding-window cross-validation (1 = a single 70/30 split)

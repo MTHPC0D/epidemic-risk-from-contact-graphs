@@ -1,0 +1,20 @@
+# Temporal GCN, April 5–June 5, 2020
+# Run build_snapshots.py before train.py.
+# Usage
+#   uv run python -m epidemic_contact.legacy.tgnn.build_snapshots --config configs/tgnn/2020_apr5_jun5.yaml
+#   uv run python -m epidemic_contact.legacy.tgnn.train           --config configs/tgnn/2020_apr5_jun5.yaml
+
+experiment: 2020_apr5_jun5
+
+data:
+  date_start:           "2020-04-05"
+  date_end:             "2020-06-05"
+  window_days:          7    # one week per snapshot
+  prediction_horizon:   14   # predict diagnoses in the two weeks after each snapshot
+
+train:
+  hidden_dim:           32
+  epochs:               20
+  lr:                   0.01
+  train_ratio:          0.7
+  neg_sample_ratio:     20.0  # sample 20 negatives per positive in each snapshot

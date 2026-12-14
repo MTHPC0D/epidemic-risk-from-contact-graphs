@@ -1,0 +1,70 @@
+# Study data and generated results. Keep the Python data package tracked.
+/data/
+/datasets/
+output/
+part-*_contact_h3_10.zip
+covid_infected_date_anonymized_h3_10.zip
+*.parquet
+*.npz
+*.pt
+*.pkl
+*.csv
+*.zip
+*.ipynb
+
+# PyVis regenerates these JavaScript assets on every run.
+lib/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Environment ───────────────────────────────────────────────────────────────
+.python-version
+.env
+.env.local
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+
+# ── External repositories and reference code ──────────────────────────────────
+references/
+
+# ── Exploratory notebooks ─────────────────────────────────────────────────────
+notebooks/
+
+# ── Deprecated code and prototypes ────────────────────────────────────────────
+src/deprecated/
+src/prototyping_temporal_graph.py
+
+# ── Neo4j ─────────────────────────────────────────────────────────────────────
+neo4j_data/
+neo4j_logs/

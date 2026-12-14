@@ -1,0 +1,19 @@
+# Raw contact graph, April 5–June 5, 2020
+# Baseline with min_duration=0 and no TDLG embeddings.
+# Only handcrafted features are used.
+#   These include degree, contact counts, duration, first contact time, betweenness and exposure.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.build_graph --config configs/gnn/2020_apr5_jun5_noembeds.yaml
+
+experiment: 2020_apr5_jun5_noembeds
+
+data:
+  date_start: "2020-04-05"
+  date_end:   "2020-06-05"
+
+build:
+  sigmoid_threshold:  900
+  sigmoid_scale:      300
+  min_duration:       0                # no duration cutoff for the baseline
+  bc_samples:         500
+  # omit tdlg_run to exclude TDLG embeddings

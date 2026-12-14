@@ -1,0 +1,11 @@
+# Baseline without duration filtering or TDLG embeddings
+# First run build_graph.py with configs/gnn/2020_apr5_jun5_noembeds.yaml.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.baseline.train --config configs/baseline/2020_apr5_jun5.yaml
+
+experiment: 2020_apr5_jun5_baseline
+
+train:
+  graph_run:    2020_apr5_jun5_noembeds
+  train_ratio:  0.7
+  cv_folds:     4

@@ -1,0 +1,31 @@
+# Anomaly detection during the epidemic peak, April–June 2020
+# Build the input graph with gnn/build_graph.py first.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.anomaly.detect   --config configs/anomaly/peak_2020_base.yaml
+#   uv run python -m epidemic_contact.legacy.anomaly.dominant --config configs/anomaly/peak_2020_base.yaml
+
+experiment: peak_2020_base
+
+# GNN run containing output/runs/gnn/<gnn_run>/graph_pyg.pt
+gnn_run: peak_2020_base
+
+detect:
+  method:             both        # lof | isoforest | both
+  features:           manual      # manual (handcrafted features) | all
+  n_neighbors:        20          # LOF neighbors
+  n_estimators:       100         # Isolation Forest trees
+  train_ratio:        0.7
+  cv_folds:           4           # expanding-window cross-validation (1 = a single 70/30 split)
+
+dominant:
+  hidden_dim:         64
+  n_layers:           2
+  dropout:            0.0
+  alpha:              0.5         # relative weight of attributes and structure
+  lr:                 1.0e-3
+  epochs:             30
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  features:           manual
+  n_neg_eval:         1000000

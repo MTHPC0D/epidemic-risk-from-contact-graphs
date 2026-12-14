@@ -1,0 +1,11 @@
+# Explore contact data for April 2020.
+# Usage: uv run python -m epidemic_contact.explore.data_viz --config configs/explore/april_2020.yaml
+
+experiment: april_2020
+
+data:
+  date_start: "2020-04-01"
+  date_end:   "2020-11-30"
+
+explore:
+  sigmoid_threshold: 900    # duration threshold to annotate, in seconds (15 minutes)

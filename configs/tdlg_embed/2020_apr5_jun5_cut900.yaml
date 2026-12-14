@@ -1,0 +1,20 @@
+# Extract TDLG embeddings for April 5–June 5, 2020.
+# Use min_duration=900s (15 minutes, equal to sigmoid_threshold).
+# Apply the hard cutoff at the midpoint of the sigmoid.
+# Discard shorter contacts before building the line graph.
+# Usage: uv run python -m epidemic_contact.legacy.tdlg.embed --config configs/tdlg_embed/2020_apr5_jun5_cut900.yaml
+
+experiment: 2020_apr5_jun5_cut900
+
+data:
+  date_start: "2020-04-05"
+  date_end:   "2020-06-05"
+
+embedding:
+  emb_size:           16
+  sigma_t:            7200        # 2h
+  max_degree:         500
+  sigmoid_threshold:  900         # 15 min
+  sigmoid_scale:      300         # 5 min
+  min_duration:       900         # 15-minute cutoff at the sigmoid midpoint
+  train_ratio:        0.7

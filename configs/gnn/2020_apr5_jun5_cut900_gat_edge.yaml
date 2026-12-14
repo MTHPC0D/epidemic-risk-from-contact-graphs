@@ -1,0 +1,25 @@
+# GATv2 with edge features, April 5–June 5, 2020
+# Use conv_type=gat and edge_dim=3 (n_contacts, total_duration, max_weight).
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.train --config configs/gnn/2020_apr5_jun5_cut900_gat_edge.yaml
+
+experiment: 2020_apr5_jun5_cut900_gat_edge
+
+data:
+  date_start: "2020-04-05"
+  date_end:   "2020-06-05"
+
+train:
+  graph_run:          2020_apr5_jun5_cut900_tdlg
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gat
+  n_heads:            4
+  edge_dim:           3           # [n_contacts_norm, total_duration_norm, max_sigmoid_weight]
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  patience:           20

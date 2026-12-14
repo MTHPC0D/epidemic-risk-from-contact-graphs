@@ -1,0 +1,24 @@
+# GCN with weekly calendar windows
+# Each fold tests on seven calendar days.
+# Start with 14 days of training data (April 5–19), then expand weekly.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.train --config configs/gnn/2020_apr5_jun5_cut900_weekly.yaml
+
+experiment: 2020_apr5_jun5_cut900_weekly
+
+data:
+  date_start: "2020-04-05"
+  date_end:   "2020-06-05"
+
+train:
+  graph_run:          2020_apr5_jun5_cut900_tdlg
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200
+  batch_size:         2048
+  patience:           20
+  window_days:        7
+  initial_train_days: 14

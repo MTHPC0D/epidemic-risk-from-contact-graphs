@@ -1,0 +1,3 @@
+# Validate on April 27 and test on May 4. P2 does not train a model.
+groups: [P2]
+folds: [1]

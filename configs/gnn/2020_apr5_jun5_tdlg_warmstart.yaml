@@ -1,0 +1,25 @@
+# GNN with TDLG embeddings, April 5–June 5, 2020
+# Initialize each fold with the previous fold's weights.
+# Compare with random initialization in 2020_apr5_jun5_tdlg.yaml.
+#
+# Set graph_run to the existing run containing graph_pyg.pt.
+# Results go to output/runs/gnn/2020_apr5_jun5_tdlg_warmstart/.
+#
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.train --config configs/gnn/2020_apr5_jun5_tdlg_warmstart.yaml
+
+experiment: 2020_apr5_jun5_tdlg_warmstart
+
+train:
+  graph_run:          2020_apr5_jun5_tdlg  # load graph_pyg.pt from this run
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  patience:           20
+  warm_start:         true       # start each fold with the previous fold's weights

@@ -1,0 +1,21 @@
+# GNN with TDLG, a 900-second cutoff and focal loss (γ=2), April 5–June 5, 2020
+# Apply focal loss to the graph of contacts lasting at least 15 minutes.
+# Reuse the 2020_apr5_jun5_cut900_tdlg graph.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.train --config configs/gnn/2020_apr5_jun5_cut900_focal.yaml
+
+experiment: 2020_apr5_jun5_cut900_focal
+graph_run:  2020_apr5_jun5_cut900_tdlg     # reuse the existing graph
+
+train:
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  patience:           20
+  focal_gamma:        2.0

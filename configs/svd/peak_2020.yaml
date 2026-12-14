@@ -1,0 +1,19 @@
+# Spectral SVD, April–June 2020
+# Usage: uv run python -m epidemic_contact.legacy.svd.build_spectral --config configs/svd/peak_2020.yaml
+
+experiment: peak_2020
+
+data:
+  date_start: "2020-04-01"
+  date_end:   "2020-06-30"
+
+spectral:
+  sigma_t:            1209600.0   # 14 days in seconds
+  sigmoid_threshold:  900         # 15-minute contact threshold
+  sigmoid_scale:      300         # five-minute sigmoid scale
+  emb_size:           16          # embedding dimension (k SVD components)
+  random_state:       42
+
+eval:
+  train_ratio:        0.7
+  cv_folds:           4           # expanding-window cross-validation (1 = a single 70/30 split)

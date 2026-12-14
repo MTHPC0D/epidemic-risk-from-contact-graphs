@@ -1,0 +1,45 @@
+# Tune TDLG hyperparameters with Optuna.
+# Search over sigma_t, emb_size and min_duration.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.optimize_tdlg --config configs/optuna/tdlg_search.yaml
+
+base:
+  date_start:        "2020-04-05"
+  date_end:          "2020-06-05"
+  sigmoid_threshold: 900.0
+  sigmoid_scale:     300.0
+  max_degree:        500
+  train_ratio:       0.7
+  bc_samples:        500
+
+search_space:
+  sigma_t:
+    type: int
+    low:  1800
+    high: 14400
+    step: 600
+  emb_size:
+    type: categorical
+    choices: [16, 32]          # exclude 8 (AP=0.030 in trial 01)
+  min_duration:
+    type: int
+    low:  300                  # exclude 0 based on earlier trials
+    high: 1200
+    step: 300
+
+optuna:
+  n_trials:   30
+  direction:  maximize
+  metric:     ap
+  study_name: tdlg_search
+
+gnn:
+  hidden_dim:  64
+  n_layers:    2
+  conv_type:   gcn
+  dropout:     0.1
+  lr:          1.0e-3
+  epochs:      50
+  batch_size:  2048
+  cv_folds:    2              # reduced for faster exploration, unsuitable for final evaluation
+  patience:    10

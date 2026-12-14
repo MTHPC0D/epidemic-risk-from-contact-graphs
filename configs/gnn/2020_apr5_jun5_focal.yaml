@@ -1,0 +1,27 @@
+# GNN with TDLG and focal loss (γ=2), April 5–June 5, 2020
+# This variant of 2020_apr5_jun5_tdlg uses FocalBCELoss to downweight
+# easy negatives in addition to weighting positives with pos_weight.
+#
+# Focal loss FL(p_t) = -α_t × (1 - p_t)^γ × log(p_t)
+#   pos_weight (α_t) compensates for the scarcity of positives.
+#   focal_gamma (γ) downweights confidently classified negatives.
+#
+# Reuse the 2020_apr5_jun5_tdlg graph without rerunning build_graph.py.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.train --config configs/gnn/2020_apr5_jun5_focal.yaml
+
+experiment: 2020_apr5_jun5_focal
+graph_run:  2020_apr5_jun5_tdlg     # reuse the existing graph
+
+train:
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200        # maximum epochs, subject to early stopping
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  patience:           20         # epochs without improvement in (AUC + AP) / 2 before stopping
+  focal_gamma:        2.0        # value recommended by Lin et al. (RetinaNet, 2017)

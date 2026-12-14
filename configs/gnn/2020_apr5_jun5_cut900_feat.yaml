@@ -1,0 +1,30 @@
+# GNN with TDLG and 11 handcrafted features
+# Additional features include max_dur, n_distinct_days, contact_regularity, contact_cv and neighborhood_inf_rate.
+# Usage:
+#   uv run python -m epidemic_contact.legacy.gnn.build_graph --config configs/gnn/2020_apr5_jun5_cut900_feat.yaml
+#   uv run python -m epidemic_contact.legacy.gnn.train       --config configs/gnn/2020_apr5_jun5_cut900_feat.yaml
+
+experiment: 2020_apr5_jun5_cut900_feat
+
+data:
+  date_start: "2020-04-05"
+  date_end:   "2020-06-05"
+
+build:
+  sigmoid_threshold:  900
+  sigmoid_scale:      300
+  min_duration:       900
+  bc_samples:         500
+  tdlg_run:           2020_apr5_jun5_cut900
+
+train:
+  hidden_dim:         64
+  n_layers:           2
+  conv_type:          gcn
+  dropout:            0.1
+  lr:                 1.0e-3
+  epochs:             200
+  batch_size:         2048
+  train_ratio:        0.7
+  cv_folds:           4
+  patience:           20
